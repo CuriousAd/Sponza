@@ -4,9 +4,11 @@ import { IndianRupee, Wallet } from "lucide-react";
 
 interface WalletCardProps {
   balance: number;
+  upiId?: string | null;
+  onWithdraw?: () => void;
 }
 
-export function WalletCard({ balance }: WalletCardProps) {
+export function WalletCard({ balance, upiId, onWithdraw }: WalletCardProps) {
   return (
     <Card className="bg-gradient-hero text-white border-0 shadow-glow">
       <CardHeader>
@@ -19,12 +21,12 @@ export function WalletCard({ balance }: WalletCardProps) {
         <div className="text-3xl font-bold mb-4">
           ₹{balance.toLocaleString("en-IN")}
         </div>
-        <Button variant="orange" className="w-full">
+        <Button variant="orange" className="w-full" onClick={onWithdraw}>
           <IndianRupee className="w-4 h-4 mr-2" />
           Withdraw to UPI
         </Button>
         <p className="text-xs text-white/70 mt-2 text-center">
-          Instant withdrawals to your UPI ID
+          {upiId ? `Instant withdrawals to ${upiId}` : "Configure a UPI ID in Settings to withdraw"}
         </p>
       </CardContent>
     </Card>

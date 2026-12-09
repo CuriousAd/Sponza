@@ -122,7 +122,7 @@ export const TERMS_AND_CONDITIONS: LegalPageData = {
           id: "payment-auth-fees",
           title: "Liability for Fees",
           content: [
-            "Creators are liable to pay a competitive platform fee of <strong>5%</strong> for every transaction processed successfully. Standard third-party payment processing charges (~2%) are applied separately by the payment gateway based on the Supporter's chosen payment method.",
+            "Creators are liable to pay a competitive platform fee of <strong>10%</strong> (90% to the Creator, 10% to Sponsa) for every transaction processed successfully. Standard third-party payment processing charges (~2%) are applied separately by the payment gateway based on the Supporter's chosen payment method.",
           ],
         },
         {
@@ -542,7 +542,7 @@ export const ABOUT_PLATFORM: LegalPageData = {
       title: "What is Sponsa?",
       content: [
         "Sponsa is a <strong>Creator Monetisation Platform</strong> designed exclusively for Indian content creators, live streamers, and digital artists. We provide the technology that allows fans to send monetary support, messages, and interactions directly to creators during their live streams or on their social profiles.",
-        "<strong>The Sponsa Edge:</strong> Unlike traditional platforms that pool your funds and take up to 30% in commissions, Sponsa utilises a <strong>Direct Settlement Architecture</strong>. By utilising advanced payment routing, we ensure immediate transaction processing, faster settlements, and zero platform holding periods. Your Creator share is routed to an isolated virtual vault at the point of payment — Sponsa never holds creator funds in its own bank account.",
+        "<strong>The Sponsa Edge:</strong> Unlike traditional platforms that pool your funds and take 40–50% in commissions and taxes, Sponsa utilises a <strong>Direct Settlement Architecture</strong>. By utilising advanced payment routing, we ensure immediate transaction processing, faster settlements, and zero platform holding periods. Your 90% Creator share is routed to an isolated virtual vault at the point of payment — Sponsa never holds creator funds in its own bank account.",
         "<em>(Please note: To maintain a secure ecosystem, all creators must complete our standard onboarding verification process.)</em>",
       ],
     },
@@ -566,7 +566,7 @@ export const ABOUT_PLATFORM: LegalPageData = {
           title: "For the Creator",
           content: [
             "Sponsa operates on a highly transparent fee structure designed to maximise your earnings:",
-            "<strong>Sponsa Platform Fee:</strong> A competitive <strong>5%</strong> platform fee per transaction. This covers the cost of maintaining our secure infrastructure, real-time stream alerts, ongoing server costs, and platform development.",
+            "<strong>Sponsa Platform Fee:</strong> A competitive <strong>10%</strong> platform fee per transaction (90–10 split: 90% to the Creator, 10% to Sponsa). This covers the cost of maintaining our secure infrastructure, real-time stream alerts, ongoing server costs, and platform development.",
             "<strong>Payment Processing Fee:</strong> Standard third-party payment processing charges (~2%) are applied based on the Supporter's chosen payment method (e.g., UPI, Credit Card, Netbanking). These are charged directly by our third-party payment processing partner and are not controlled by Sponsa.",
             "<strong>Settlement:</strong> Through our streamlined Direct Settlement Architecture, Creators receive the net amount directly into their registered bank accounts via our payment partner's standard settlement cycles — meaning no arbitrary platform payout thresholds and no waiting for manual platform disbursements.",
           ],

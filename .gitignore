@@ -31,6 +31,9 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Local Design Docs
+design.md
+
 # Environment & Secrets
 .env
 .env.production

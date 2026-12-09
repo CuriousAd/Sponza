@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Host+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@500;600&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -43,7 +41,10 @@
     --input: 318 38% 26%;
     --ring: 5 33% 69%;               /* #DFB6B2 */
 
+    --brand-purple: 328 28% 48%;       /* plum-rose accessible with white & dark cards */
+
     /* ─── Gradients ─── */
+    --gradient-primary: linear-gradient(135deg, #522B5B, #854F6C);
     --gradient-hero: linear-gradient(180deg, #190019 0%, #2B124C 100%);
     --gradient-card: linear-gradient(145deg, #2B124C, #522B5B);
     --gradient-cta: linear-gradient(135deg, #2B124C, #522B5B);

@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown, Landmark, Link2, Smartphone } from "lucide-rea
 
 import ASCIIText from "@/components/ASCIIText";
 import { Button } from "@/components/Button";
+import FallingText from "@/components/FallingText";
 import { LandingFooter } from "@/components/LandingFooter";
 import {
   HOW_IT_WORKS_STEPS,
@@ -204,7 +205,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-sponsa-900 text-sponsa-100 overflow-x-hidden">
-      <section className="relative h-screen w-full flex items-center justify-center">
+      <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
         <ASCIIText
           text="SPONSA"
           enableWaves
@@ -213,6 +214,61 @@ export default function HomePage() {
           textColor="#FBE4D8"
           planeBaseHeight={8}
         />
+
+        {/* Dual-Side Extreme Left & Right Auto-Falling Single-Line Overlays */}
+        <div className="pointer-events-none absolute inset-0 z-30 w-full h-full">
+          {/* Extreme Left Drop Zone */}
+          <div className="pointer-events-none absolute left-2 sm:left-4 md:left-6 top-8 sm:top-10 md:top-12 bottom-10 sm:bottom-12 w-[45%] sm:w-[44%]">
+            <FallingText
+              text="Superchats on Steroids"
+              highlightWords={["Steroids"]}
+              trigger="auto"
+              singleLine
+              fontSize="clamp(0.68rem, 1.5vw, 1.55rem)"
+              gravity={1}
+              restoreDelay={2}
+              variant="text"
+              split="words"
+              order="random"
+              bounciness={0.2}
+              scatter={0.35}
+              stagger={0.04}
+              cursorPush={0.5}
+              mouseConstraintStiffness={0.2}
+              accentColor="#DFB6B2"
+              draggable
+              wireframes={false}
+              align="left"
+              textClassName="font-heading text-sponsa-100/90 tracking-tight"
+            />
+          </div>
+
+          {/* Extreme Right Drop Zone */}
+          <div className="pointer-events-none absolute right-2 sm:right-4 md:right-6 top-8 sm:top-10 md:top-12 bottom-10 sm:bottom-12 w-[45%] sm:w-[44%]">
+            <FallingText
+              text="Your Superchat. Creator's Money."
+              highlightWords={["Creator's", "Money."]}
+              trigger="auto"
+              singleLine
+              fontSize="clamp(0.68rem, 1.5vw, 1.55rem)"
+              gravity={1}
+              restoreDelay={2}
+              variant="text"
+              split="words"
+              order="random"
+              bounciness={0.2}
+              scatter={0.35}
+              stagger={0.04}
+              cursorPush={0.5}
+              mouseConstraintStiffness={0.2}
+              accentColor="#DFB6B2"
+              draggable
+              wireframes={false}
+              align="right"
+              textClassName="font-heading text-sponsa-100/90 tracking-tight"
+            />
+          </div>
+        </div>
 
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2">
           <span className="text-sponsa-300 text-xs font-sans tracking-widest uppercase opacity-60">

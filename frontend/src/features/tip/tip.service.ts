@@ -1,5 +1,12 @@
 import { apiClient } from "@/lib/api-client";
 
+export interface PublicCreatorProfile {
+  slug: string;
+  display_name: string;
+  avatar_url: string | null;
+  youtube_url: string | null;
+}
+
 export interface CreateTipOrderPayload {
   creator_slug: string;
   donor_name: string;
@@ -12,6 +19,10 @@ export interface CreateTipOrderResult {
   payment_session_id: string;
   amount: number;
   creator_name: string;
+}
+
+export async function fetchPublicCreator(slug: string): Promise<PublicCreatorProfile> {
+  return await apiClient<PublicCreatorProfile>(`/api/creators/public/${encodeURIComponent(slug)}`);
 }
 
 export async function createTipOrder(payload: CreateTipOrderPayload): Promise<CreateTipOrderResult> {

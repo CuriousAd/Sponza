@@ -5,7 +5,7 @@ export async function apiClient<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const url = endpoint.startsWith("http") ? endpoint : `${API_URL}${endpoint}`;
-  
+
   const headers = new Headers(options.headers || {});
   if (!headers.has("Content-Type") && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
@@ -18,8 +18,17 @@ export async function apiClient<T>(
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ detail: response.statusText }));
-    throw new Error(errorData.detail || `API Request Failed with status ${response.status}`);
+    const errorData = await response.json().catch(() => null);
+    const message =
+      errorData?.error?.message ||
+      (typeof errorData?.detail === "string" ? errorData.detail : null) ||
+      response.statusText ||
+      `API Request Failed with status ${response.status}`;
+    throw new Error(message);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
   }
 
   return response.json();

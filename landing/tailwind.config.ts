@@ -57,6 +57,9 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      boxShadow: {
+        glow: "0 0 30px rgba(223, 182, 178, 0.14)",
+      },
     },
   },
   plugins: [tailwindcssAnimate],

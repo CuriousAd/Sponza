@@ -67,6 +67,9 @@ export default {
 					300: '#DFB6B2',
 					100: '#FBE4D8',
 				},
+				brand: {
+					purple: 'hsl(var(--brand-purple))',
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -103,6 +106,11 @@ export default {
 				'glow-pulse': {
 					'0%, 100%': { boxShadow: '0 0 20px rgba(223, 182, 178, 0.1)' },
 					'50%': { boxShadow: '0 0 30px rgba(223, 182, 178, 0.2)' }
+				},
+				'bounce-in': {
+					'0%': { opacity: '0', transform: 'scale(0.85) translateY(16px)' },
+					'60%': { opacity: '1', transform: 'scale(1.03) translateY(-4px)' },
+					'100%': { opacity: '1', transform: 'scale(1) translateY(0)' }
 				}
 			},
 			animation: {
@@ -110,9 +118,12 @@ export default {
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'fade-in': 'fade-in 0.3s ease-out',
 				'slide-up': 'slide-up 0.4s ease-out',
-				'glow-pulse': 'glow-pulse 3s ease-in-out infinite'
+				'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+				'glow': 'glow-pulse 3s ease-in-out infinite',
+				'bounce-in': 'bounce-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards'
 			},
 			backgroundImage: {
+				'gradient-primary': 'var(--gradient-primary)',
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-card': 'var(--gradient-card)',
 				'gradient-cta': 'var(--gradient-cta)',

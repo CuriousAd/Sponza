@@ -18,15 +18,25 @@ export interface FooterLink {
 }
 
 export const PLATFORM_COMPARISONS: PlatformComparison[] = [
-  { name: "YouTube Super Chat", fee: 30, color: "#FF0000" },
+  {
+    name: "YouTube Super Chat",
+    fee: 40,
+    color: "#FF0000",
+    tooltip: "40% goes to YouTube & taxes — creator keeps 60% (40-60 split)",
+  },
   {
     name: "Twitch Bits",
-    fee: 29,
+    fee: 50,
     color: "#9146FF",
-    tooltip: "Twitch takes ~29% when viewers purchase Bits",
+    tooltip: "50-50 split between Twitch and creator",
   },
-  { name: "Kick", fee: 5, color: "#53FC18" },
-  { name: "Sponsa", fee: 5, color: "#DFB6B2", highlight: true },
+  {
+    name: "Kick",
+    fee: 20,
+    color: "#53FC18",
+    tooltip: "20% goes to Kick & taxes — creator keeps 80% (20-80 split)",
+  },
+  { name: "Sponsa", fee: 10, color: "#DFB6B2", highlight: true },
 ];
 
 export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [

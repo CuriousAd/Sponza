@@ -44,7 +44,7 @@ export function SponsaLinks({ sponsaLink, localTipLink, overlayLink }: SponsaLin
           </div>
           <p className="text-xs text-muted-foreground mt-1">
             Open{" "}
-            <a href={localTipLink} target="_blank" rel="noopener noreferrer" className="text-brand-purple hover:underline font-mono">
+            <a href={localTipLink} target="_blank" rel="noopener noreferrer" className="text-sponsa-300 hover:underline font-mono">
               {localTipLink}
             </a>{" "}
             to test locally

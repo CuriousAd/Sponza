@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import EmojiPicker, { Theme, EmojiClickData } from "emoji-picker-react";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/useToast";
 import { broadcastTip } from "@/features/dashboard/hooks/useTipFeed";
-import { createTipOrder } from "@/features/tip/tip.service";
+import { createTipOrder, fetchPublicCreator, PublicCreatorProfile } from "@/features/tip/tip.service";
 
 // YouTube Super Chat Tier Configuration
 interface SuperChatTier {
@@ -134,8 +134,24 @@ export default function TipPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [emojiPopoverOpen, setEmojiPopoverOpen] = useState(false);
+  const [creatorProfile, setCreatorProfile] = useState<PublicCreatorProfile | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchPublicCreator(creatorSlug)
+      .then((profile) => {
+        if (!cancelled) setCreatorProfile(profile);
+      })
+      .catch(() => {
+        if (!cancelled) setCreatorProfile(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [creatorSlug]);
 
   const activeTier = getSuperChatTier(amount);
+  const creatorDisplayName = creatorProfile?.display_name || `@${creatorSlug}`;
 
   const handleAmountChange = (newAmount: number) => {
     const validAmount = Math.max(10, Math.min(50000, newAmount));
@@ -202,6 +218,7 @@ export default function TipPage() {
       timestamp: Date.now(),
     };
 
+    let orderCreated = false;
     try {
       await createTipOrder({
         creator_slug: creatorSlug,
@@ -209,19 +226,29 @@ export default function TipPage() {
         amount: tipData.amount,
         message: tipData.message,
       });
+      orderCreated = true;
     } catch (err) {
-      console.warn("Backend API request failed, broadcasting directly for demo mode:", err);
+      if (creatorSlug !== "demo") {
+        setIsSubmitting(false);
+        toast({
+          title: "Payment Initialization Failed",
+          description: err instanceof Error ? err.message : "Could not create tip order.",
+          variant: "destructive",
+        });
+        return;
+      }
+      console.warn("Backend API unreachable in demo mode, broadcasting via BroadcastChannel:", err);
     }
 
-    // Broadcast real-time tip alert to overlay and dashboard
+    // Broadcast locally for preview (in production, Cashfree checkout + webhook broadcasts via WebSocket)
     broadcastTip(tipData);
 
     setIsSubmitting(false);
     setIsSuccess(true);
 
     toast({
-      title: "Super Chat Tip Sent! 🎉",
-      description: `Thank you for supporting @${creatorSlug}!`,
+      title: orderCreated ? "Tip Order Initialized" : "Demo Super Chat Sent!",
+      description: `Thank you for supporting ${creatorDisplayName}!`,
     });
   };
 
@@ -230,12 +257,20 @@ export default function TipPage() {
       <div className="w-full max-w-lg">
         {/* Creator Header */}
         <div className="text-center mb-6">
-          <div className="w-20 h-20 bg-gradient-primary rounded-full mx-auto flex items-center justify-center mb-3 shadow-glow">
-            <span className="text-white text-2xl font-bold uppercase">
-              {creatorSlug.charAt(0)}
-            </span>
+          <div className="w-20 h-20 bg-gradient-primary rounded-full mx-auto flex items-center justify-center mb-3 shadow-glow overflow-hidden">
+            {creatorProfile?.avatar_url ? (
+              <img
+                src={creatorProfile.avatar_url}
+                alt={creatorDisplayName}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span className="text-white text-2xl font-bold uppercase">
+                {(creatorProfile?.display_name || creatorSlug).charAt(0)}
+              </span>
+            )}
           </div>
-          <h1 className="text-2xl font-bold text-foreground">Support @{creatorSlug}</h1>
+          <h1 className="text-2xl font-bold text-foreground">Support {creatorDisplayName}</h1>
           <p className="text-sm text-muted-foreground mt-1">
             Send a real-time YouTube Super Chat style tip via UPI
           </p>
@@ -289,7 +324,7 @@ export default function TipPage() {
                 <CheckCircle className="w-16 h-16 text-green-500 mx-auto animate-bounce" />
                 <h3 className="text-xl font-bold">Tip Sent Successfully!</h3>
                 <p className="text-muted-foreground text-sm">
-                  Your ₹{amount} Super Chat has been broadcasted to @{creatorSlug}'s stream overlay!
+                  Your ₹{amount} Super Chat has been broadcasted to {creatorDisplayName}'s stream overlay!
                 </p>
                 <Button
                   variant="outline"
@@ -308,7 +343,7 @@ export default function TipPage() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-sm font-medium text-foreground flex items-center space-x-1.5">
-                      <User className="w-4 h-4 text-brand-purple" />
+                      <User className="w-4 h-4 text-sponsa-300" />
                       <span>Your Name</span>
                     </label>
                     <div className="flex items-center space-x-2">
@@ -392,7 +427,7 @@ export default function TipPage() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-sm font-medium text-foreground flex items-center space-x-1.5">
-                      <Sparkles className="w-4 h-4 text-brand-purple" />
+                      <Sparkles className="w-4 h-4 text-sponsa-300" />
                       <span>Message</span>
                     </label>
 
@@ -487,7 +522,7 @@ export default function TipPage() {
                 </Button>
 
                 <div className="flex items-center justify-center space-x-2 text-xs text-muted-foreground pt-2">
-                  <Shield className="w-4 h-4 text-brand-purple" />
+                  <Shield className="w-4 h-4 text-sponsa-300" />
                   <span>256-bit Encrypted UPI Payment</span>
                 </div>
               </form>

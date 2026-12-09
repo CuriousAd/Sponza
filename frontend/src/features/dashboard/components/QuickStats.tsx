@@ -11,7 +11,7 @@ interface QuickStatsProps {
 
 export function QuickStats({ tips, localTipLink, overlayLink }: QuickStatsProps) {
   const totalAmount = tips.reduce((sum, tip) => sum + tip.amount, 0);
-  const afterFees = Math.floor(totalAmount * 0.9);
+  const afterFees = Math.round(totalAmount * 0.9);
 
   return (
     <>
@@ -32,7 +32,7 @@ export function QuickStats({ tips, localTipLink, overlayLink }: QuickStatsProps)
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">After Fees (10%)</span>
-            <span className="font-medium text-brand-purple">
+            <span className="font-medium text-sponsa-300">
               ₹{afterFees.toLocaleString("en-IN")}
             </span>
           </div>

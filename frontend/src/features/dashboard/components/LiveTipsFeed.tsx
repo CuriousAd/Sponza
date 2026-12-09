@@ -12,7 +12,7 @@ interface LiveTipsFeedProps {
 }
 
 export function LiveTipsFeed({ tips }: LiveTipsFeedProps) {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
 
   return (
     <Card className="bg-gradient-card border-0 shadow-card">
@@ -69,7 +69,7 @@ export function LiveTipsFeed({ tips }: LiveTipsFeedProps) {
                           key={tip.id}
                           className={`flex items-start space-x-6 p-8 rounded-xl animate-fade-in border-2 ${
                             isDarkMode
-                              ? "bg-gray-800 border-gray-700 hover:bg-gray-755"
+                              ? "bg-gray-800 border-gray-700 hover:bg-gray-800/80"
                               : "bg-gray-50 border-gray-200 hover:bg-gray-100"
                           } transition-colors duration-200`}
                         >
@@ -85,8 +85,8 @@ export function LiveTipsFeed({ tips }: LiveTipsFeedProps) {
                                 variant="outline"
                                 className={`text-xl px-4 py-2 font-semibold ${
                                   isDarkMode
-                                    ? "text-purple-400 border-purple-400 bg-purple-900/20"
-                                    : "text-brand-purple border-brand-purple bg-purple-50"
+                                    ? "text-sponsa-300 border-sponsa-300/60 bg-sponsa-800/50"
+                                    : "text-sponsa-700 border-sponsa-700 bg-sponsa-100/70"
                                 }`}
                               >
                                 ₹{tip.amount}
@@ -128,7 +128,7 @@ export function LiveTipsFeed({ tips }: LiveTipsFeedProps) {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center space-x-2">
                     <span className="font-medium text-foreground">{tip.donorName}</span>
-                    <Badge variant="outline" className="text-brand-purple border-brand-purple">
+                    <Badge variant="outline" className="text-sponsa-300 border-sponsa-300/60">
                       ₹{tip.amount}
                     </Badge>
                     <span className="text-xs text-muted-foreground">
